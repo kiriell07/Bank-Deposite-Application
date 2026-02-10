@@ -21,9 +21,11 @@ public class BankAWTDesign extends Frame {
     Service service = new Service();
     User user = service.creatingUser("Kirill", 578.90);
 
+    
     public static void main(String[] args) {
         new BankAWTDesign();
     }
+
 
     public BankAWTDesign() {
         setTitle("Bank Account");
