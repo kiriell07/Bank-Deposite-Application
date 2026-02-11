@@ -19,7 +19,7 @@ public class BankAWTDesign extends Frame {
     Button withdrawButton;
 
     Service service = new Service();
-    User user = service.creatingUser("Kirill", 578.90);
+    User user = service.creatingUser("Kirill", 200);
 
     
     public static void main(String[] args) {
