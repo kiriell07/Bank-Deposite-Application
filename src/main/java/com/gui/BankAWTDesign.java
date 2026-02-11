@@ -21,7 +21,7 @@ public class BankAWTDesign extends Frame {
     Service service = new Service();
     User user = service.creatingUser("Kirill", 200);
 
-    
+
     public static void main(String[] args) {
         new BankAWTDesign();
     }
@@ -127,14 +127,15 @@ public class BankAWTDesign extends Frame {
 
                 balanceLabel.setText(String.format("Balance: %.2f €", user.getBalance()));
 
-                historyArea.setText(
-                        String.format(
-                                "%s deposited %.2f € and the balance is %.2f €",
-                                user.getName(),
-                                toDeposite,
-                                user.getBalance()
-                        )
+                String newEntry = String.format(
+                        "%s deposited %.2f € and the balance is %.2f €",
+                        user.getName(),
+                        toDeposite,
+                        user.getBalance()
                 );
+
+                historyArea.setText(historyArea.getText() + "\n" + newEntry);
+
                 amountField.setText("");
 
             } catch (NumberFormatException ex) {
@@ -150,14 +151,14 @@ public class BankAWTDesign extends Frame {
                 if(user.withdraw(toWithdraw)){
                     balanceLabel.setText(String.format("Balance: %.2f €", user.getBalance()));
 
-                    historyArea.setText(
-                            String.format(
-                                    "%s withdraw %.2f € and the balance is %.2f €",
-                                    user.getName(),
-                                    toWithdraw,
-                                    user.getBalance()
-                            )
+                    String newEntry = String.format(
+                            "%s deposited %.2f € and the balance is %.2f €",
+                            user.getName(),
+                            toWithdraw,
+                            user.getBalance()
                     );
+
+                    historyArea.setText(historyArea.getText() + "\n" + newEntry);
 
                     amountField.setText("");
 
